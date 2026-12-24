@@ -1,1 +1,8 @@
 TradeGuard-Replay.html linguist-generated=true
+TradeGuard.zip linguist-vendored=true
+
+*.cpp linguist-language=C++
+*.hpp linguist-language=C++
+*.mjs linguist-language=JavaScript
+*.tsx linguist-language=TypeScript
+*.ts linguist-language=TypeScript
