@@ -1,0 +1,27 @@
+name: Verify TradeGuard
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Extract source release
+        if: hashFiles('gateway.cpp') == ''
+        run: Expand-Archive TradeGuard.zip -DestinationPath . -Force
+      - name: Build and test
+        shell: cmd
+        run: |
+          call npm ci --ignore-scripts || exit /b 1
+          call npm --prefix web ci || exit /b 1
+          call npm --prefix web run build || exit /b 1
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          call verify.cmd || exit /b 1
+          node web/render-test.mjs || exit /b 1
+          set ROUNDS=50
+          node service/load.mjs
