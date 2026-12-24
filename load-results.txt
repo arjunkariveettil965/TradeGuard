@@ -1,0 +1,10 @@
+Seconds including warmup: 51.84
+WebSocket last sequence 7826 total fills 3300
+quote refresh 1000 8.104 13.630 17.644 28.904
+market fill 2000 6.423 11.966 15.457 27.183
+resting limit 1000 6.948 12.265 15.539 21.974
+reduce 1000 6.939 11.926 15.473 27.528
+cancel 1000 6.919 13.046 15.824 21.982
+unfilled FOK 1000 6.897 11.724 15.723 20.465
+burst IOC 600 9.992 15.742 23.326 26.660
+PASS: forced shutdown after acknowledgement, SQLite integrity, row counts, state and last 500 fills. Recovery ms 2026

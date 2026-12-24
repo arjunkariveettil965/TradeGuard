@@ -1,0 +1,50 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.8.5
+** Copyright (c) 2022 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+gateway.cpp
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.8.5
+** Copyright (c) 2022 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+main.cpp
+tests.cpp
+benchmark.cpp
+Boundary checks and 50,000 reference comparisons passed.
+2 order 3 resting remaining=100
+  bid 0 @ 0 | ask 100 @ 40200
+3 order 1 resting remaining=100
+  bid 0 @ 0 | ask 100 @ 40100
+4 order 2 resting remaining=100
+  bid 0 @ 0 | ask 200 @ 40100
+  fill maker=1 taker=4 qty=100 price_paise=40100
+  fill maker=2 taker=4 qty=100 price_paise=40100
+  fill maker=3 taker=4 qty=50 price_paise=40200
+5 order 4 filled remaining=0
+  bid 0 @ 0 | ask 50 @ 40200
+7 order 5 cancelled remaining=60
+  bid 0 @ 0 | ask 50 @ 40200
+8 order 6 resting remaining=80
+  bid 80 @ 40000 | ask 50 @ 40200
+9 reduce 6 ok
+  bid 50 @ 40000 | ask 50 @ 40200
+  fill maker=6 taker=7 qty=20 price_paise=40000
+10 order 7 filled remaining=0
+  bid 30 @ 40000 | ask 50 @ 40200
+11 cancel 6 ok
+  bid 0 @ 0 | ask 50 @ 40200
+Comparing files BUILD\first.txt and BUILD\SECOND.TXT
+FC: no differences encountered
+
+Pass 1: 23916945 orders/s
+Pass 2: 23210816 orders/s
+Pass 3: 22169883 orders/s
+786432 orders, 524288 fills per replay (32 replays per throughput pass). Checksum 10233541136588918244
+Per order including clock overhead (ns): p50 100 p99 200 p99.9 200
+PASS: buy and sell stops and all-or-none balance checks
+PASS: reservations, oversell, risk, reductions, session expiry, surveillance, recovery and fill history
+PASS: static assets, API, stream updates, round trip, rejection and ledger
+PASS: loopback HTTP, persistent stream, simulated purchase, rejection, live tick and pause
+Recorded 36 states, 213 market fills
