@@ -1,0 +1,11 @@
+build/
+build-cmake/
+data/
+web/node_modules/
+*.sqlite*
+*.sql
+*.log
+node_modules/
+web/dist/
+*.tsbuildinfo
+lesson1/

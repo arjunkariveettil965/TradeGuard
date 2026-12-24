@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(TradeGuard LANGUAGES CXX)
+foreach(target main tests benchmark gateway)
+    add_executable(${target} ${target}.cpp)
+    target_compile_features(${target} PRIVATE cxx_std_20)
+endforeach()
+enable_testing()
+add_test(NAME matching COMMAND tests)
+add_test(NAME sample COMMAND main ${CMAKE_CURRENT_SOURCE_DIR}/orders.txt)
+

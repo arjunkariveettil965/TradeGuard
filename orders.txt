@@ -1,0 +1,11 @@
+# order ID side price_in_paise shares policy
+order 3 sell 40200 100 limit
+order 1 sell 40100 100 limit
+order 2 sell 40100 100 limit
+order 4 buy 40200 250 ioc
+# 50 shares remain at 40200. A 60-share fill-or-kill cannot execute.
+order 5 buy 40200 60 fok
+order 6 buy 40000 80 limit
+reduce 6 50
+order 7 sell 0 20 market
+cancel 6
